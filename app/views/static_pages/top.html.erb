@@ -16,11 +16,18 @@
     </p>
 
     <div class="pt-2 flex flex-col sm:flex-row justify-center gap-3">
-      <%= link_to "無料で記録を始める", "#",
-          class: "w-full sm:w-auto px-6 py-3.5 text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors" %>
-      <%= link_to "ログインはこちら", "#",
-          class: "w-full sm:w-auto px-6 py-3.5 text-base font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl transition-colors" %>
+      <% if user_signed_in? %>
+        <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">
+          ログイン中（<%= current_user.nickname %> さん）
+        </p>
+      <% else %>
+        <%= link_to "無料で記録を始める", new_user_registration_path,
+            class: "w-full sm:w-auto px-6 py-3.5 text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors" %>
+        <%= link_to "ログインはこちら", new_user_session_path,
+            class: "w-full sm:w-auto px-6 py-3.5 text-base font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl transition-colors" %>
+      <% end %>
     </div>
+
   </section>
 
   <%# ツリー紐付けのイメージデモ %>

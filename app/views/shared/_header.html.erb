@@ -27,11 +27,19 @@
           </svg>
         </button>
 
-        <%# ログイン・新規登録リンク（Issue #5で実装するまで仮のリンク先 "#" を指定） %>
-        <%= link_to "ログイン", "#",
-            class: "text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white whitespace-nowrap" %>
-        <%= link_to "新規登録", "#",
-            class: "text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 px-3 sm:px-4 py-2 rounded-lg transition-colors whitespace-nowrap" %>
+        <% if user_signed_in? %>
+          <span class="text-xs font-medium text-gray-700 dark:text-gray-300 truncate max-w-[100px] sm:max-w-[160px]">
+            <%= current_user.nickname %> さん
+          </span>
+          <%= button_to "ログアウト", destroy_user_session_path,
+              method: :delete,
+              class: "text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-rose-600 dark:hover:text-rose-400 border border-gray-300 dark:border-gray-700 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap cursor-pointer" %>
+        <% else %>
+          <%= link_to "ログイン", new_user_session_path,
+              class: "text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white whitespace-nowrap" %>
+          <%= link_to "新規登録", new_user_registration_path,
+              class: "text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 px-3 sm:px-4 py-2 rounded-lg transition-colors whitespace-nowrap" %>
+        <% end %>
 
       </div>
     </div>
