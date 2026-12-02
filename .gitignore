@@ -39,3 +39,6 @@
 
 # 個人用の開発メモ（GitHubにはアップしない）
 /memo/
+
+# SimpleCov coverage report
+/coverage/
