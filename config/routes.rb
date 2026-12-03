@@ -1,9 +1,12 @@
 Rails.application.routes.draw do
   devise_for :users
-  root "static_pages#top"
 
+  root "static_pages#top"
   get "terms", to: "static_pages#terms"
   get "privacy", to: "static_pages#privacy"
+
+  resources :logs, only: %i[index create]
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
