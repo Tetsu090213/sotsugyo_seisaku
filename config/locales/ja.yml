@@ -10,3 +10,7 @@ ja:
         password_confirmation: パスワード（確認用）
         current_password: 現在のパスワード
         remember_me: ログイン状態を保持する
+      log:
+        content: 内容
+        occurred_at: 発生日時
+        log_type: 投稿種別
