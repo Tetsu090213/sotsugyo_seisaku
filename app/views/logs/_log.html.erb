@@ -4,12 +4,16 @@
       <span class="inline-flex items-center font-semibold text-indigo-600 dark:text-indigo-400">
         📌 最初の指示
       </span>
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-2.5 sm:space-x-3">
         <time datetime="<%= log.occurred_at.iso8601 %>">
           <%= l(log.occurred_at, format: :short) rescue log.occurred_at.strftime("%Y/%m/%d %H:%M") %>
         </time>
         <%= link_to "編集", edit_log_path(log),
             class: "text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 font-medium transition-colors" %>
+        <%= button_to "削除", log_path(log),
+            method: :delete,
+            form: { data: { turbo_confirm: "この記録を削除してもよろしいですか？" } },
+            class: "text-gray-500 hover:text-rose-600 dark:text-gray-400 dark:hover:text-rose-400 font-medium transition-colors cursor-pointer" %>
       </div>
     </div>
     <div class="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed"><%= log.content %></div>
