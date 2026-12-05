@@ -1,0 +1,11 @@
+<div id="<%= dom_id(log) %>" class="p-4 sm:p-5 rounded-2xl rounded-tl-sm bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
+  <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
+    <span class="inline-flex items-center font-semibold text-indigo-600 dark:text-indigo-400">
+      📌 最初の指示
+    </span>
+    <time datetime="<%= log.occurred_at.iso8601 %>">
+      <%= l(log.occurred_at, format: :short) rescue log.occurred_at.strftime("%Y/%m/%d %H:%M") %>
+    </time>
+  </div>
+  <div class="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed"><%= log.content %></div>
+</div>
