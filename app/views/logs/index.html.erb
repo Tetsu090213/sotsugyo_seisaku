@@ -11,28 +11,17 @@
         <%= current_user.nickname %> さんのプライベート空間
       </p>
     </div>
-    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+    <span id="logs_count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
       全 <%= @logs.size %> 件
     </span>
   </div>
+
   <%# タイムライン一覧（チャットUI風吹き出し） %>
-  <section class="space-y-4">
+  <section id="logs_list" class="space-y-4">
     <% if @logs.any? %>
-      <% @logs.each do |log| %>
-        <div class="p-4 sm:p-5 rounded-2xl rounded-tl-sm bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 shadow-sm">
-          <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
-            <span class="inline-flex items-center font-semibold text-indigo-600 dark:text-indigo-400">
-              📌 最初の指示
-            </span>
-            <time datetime="<%= log.occurred_at.iso8601 %>">
-              <%= l(log.occurred_at, format: :short) rescue log.occurred_at.strftime("%Y/%m/%d %H:%M") %>
-            </time>
-          </div>
-          <div class="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed"><%= log.content %></div>
-        </div>
-      <% end %>
+      <%= render @logs %>
     <% else %>
-      <div class="text-center py-12 px-4 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700">
+      <div id="empty_logs_message" class="text-center py-12 px-4 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700">
         <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
           まだ記録がありません
         </p>
@@ -52,35 +41,6 @@
       💡 <strong>記録のヒント：</strong>顧客名やソースコード等の機密情報は伏せて抽象化して記録してください（例：「A社向け資料」「〇〇システムの件」など）。
     </div>
 
-    <%= form_with model: @log, class: "space-y-4" do |f| %>
-      <% if @log.errors.any? %>
-        <div class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300">
-          <ul class="list-disc list-inside space-y-1">
-            <% @log.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
-      <div>
-        <%= f.label :occurred_at, "指示を受けた日時", class: "block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
-        <%= f.datetime_local_field :occurred_at,
-            class: "w-full sm:w-auto px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none" %>
-      </div>
-
-      <div>
-        <%= f.label :content, "指示の内容（事実メモ）", class: "block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
-        <%= f.text_area :content,
-            rows: 3,
-            placeholder: "例：A社向け資料は細かく書かず、要点だけ3行で今日中に出すよう指示された",
-            class: "w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none" %>
-      </div>
-
-      <div class="flex justify-end">
-        <%= f.submit "指示を記録する",
-            class: "w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors cursor-pointer" %>
-      </div>
-    <% end %>
+    <%= render "form", log: @log %>
   </section>
 </div>

@@ -1,0 +1,4 @@
+<%= turbo_stream.remove "empty_logs_message" %>
+<%= turbo_stream.append "logs_list", @log %>
+<%= turbo_stream.update "logs_count", "全 #{current_user.logs.root_logs.count} 件" %>
+<%= turbo_stream.replace "new_log_form", partial: "logs/form", locals: { log: current_user.logs.build(occurred_at: Time.current) } %>
