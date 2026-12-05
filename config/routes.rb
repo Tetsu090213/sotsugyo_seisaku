@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   get "terms", to: "static_pages#terms"
   get "privacy", to: "static_pages#privacy"
 
-  resources :logs, only: %i[index create edit update]
+  resources :logs, only: %i[index create edit update destroy]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

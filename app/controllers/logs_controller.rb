@@ -1,5 +1,5 @@
 class LogsController < ApplicationController
-  before_action :set_log, only: %i[edit update]
+  before_action :set_log, only: %i[edit update destroy]
 
   def index
     @logs = current_user.logs.root_logs.chronological
@@ -41,6 +41,14 @@ class LogsController < ApplicationController
       end
     else
       render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @log.destroy!
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to logs_path, notice: "記録を削除しました。" }
     end
   end
 
