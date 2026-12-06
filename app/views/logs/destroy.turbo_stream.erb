@@ -1,14 +1,18 @@
-<%= turbo_stream.remove dom_id(@log) %>
-<%= turbo_stream.update "logs_count", "全 #{current_user.logs.root_logs.count} 件" %>
-<% if current_user.logs.root_logs.count.zero? %>
-  <%= turbo_stream.update "logs_list" do %>
-    <div id="empty_logs_message" class="text-center py-12 px-4 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700">
-      <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-        まだ記録がありません
-      </p>
-      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-        下のフォームから、上司や先輩から受けた「最初の指示」をメモしてみましょう。
-      </p>
-    </div>
+<% if @log.contradiction? %>
+  <%= turbo_stream.remove dom_id(@log) %>
+<% else %>
+  <%= turbo_stream.remove dom_id(@log, :thread) %>
+  <%= turbo_stream.update "logs_count", "全 #{current_user.logs.root_logs.count} 件" %>
+  <% if current_user.logs.root_logs.count.zero? %>
+    <%= turbo_stream.update "logs_list" do %>
+      <div id="empty_logs_message" class="text-center py-12 px-4 bg-white dark:bg-gray-900 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700">
+        <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
+          まだ記録がありません
+        </p>
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+          下のフォームから、上司や先輩から受けた「最初の指示」をメモしてみましょう。
+        </p>
+      </div>
+    <% end %>
   <% end %>
 <% end %>

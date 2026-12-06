@@ -2,27 +2,29 @@ class LogsController < ApplicationController
   before_action :set_log, only: %i[edit update destroy]
 
   def index
-    @logs = current_user.logs.root_logs.chronological
+    @logs = current_user.logs.root_logs.includes(:children).chronological
     @log = current_user.logs.build(occurred_at: Time.current)
   end
 
   def create
     @log = current_user.logs.build(log_params)
-    @log.log_type = :instruction
+    @log.log_type = @log.parent_id.present? ? :contradiction : :instruction
 
     if @log.save
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to logs_path, notice: "指示を記録しました。" }
+        format.html { redirect_to logs_path, notice: "記録しました。" }
       end
     else
       respond_to do |format|
         format.turbo_stream do
-          render turbo_stream: turbo_stream.replace("new_log_form", partial: "logs/form", locals: { log: @log }),
+          target_id = @log.parent_id.present? ? "contradiction_form_#{@log.parent_id}" : "new_log_form"
+          partial_name = @log.parent_id.present? ? "logs/contradiction_form" : "logs/form"
+          render turbo_stream: turbo_stream.replace(target_id, partial: partial_name, locals: { log: @log }),
                  status: :unprocessable_entity
         end
         format.html do
-          @logs = current_user.logs.root_logs.chronological
+          @logs = current_user.logs.root_logs.includes(:children).chronological
           flash.now[:alert] = "記録に失敗しました。入力内容を確認してください。"
           render :index, status: :unprocessable_entity
         end
@@ -36,7 +38,13 @@ class LogsController < ApplicationController
   def update
     if @log.update(log_params)
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace(@log) }
+        format.turbo_stream do
+          if @log.contradiction?
+            render turbo_stream: turbo_stream.replace(@log, partial: "logs/contradiction", locals: { contradiction: @log })
+          else
+            render turbo_stream: turbo_stream.replace(@log)
+          end
+        end
         format.html { redirect_to logs_path, notice: "記録を更新しました。" }
       end
     else
@@ -59,6 +67,6 @@ class LogsController < ApplicationController
   end
 
   def log_params
-    params.require(:log).permit(:content, :occurred_at)
+    params.require(:log).permit(:content, :occurred_at, :parent_id)
   end
 end

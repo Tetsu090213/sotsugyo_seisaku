@@ -1,4 +1,13 @@
-<%= turbo_stream.remove "empty_logs_message" %>
-<%= turbo_stream.append "logs_list", @log %>
-<%= turbo_stream.update "logs_count", "全 #{current_user.logs.root_logs.count} 件" %>
-<%= turbo_stream.replace "new_log_form", partial: "logs/form", locals: { log: current_user.logs.build(occurred_at: Time.current) } %>
+<% if @log.contradiction? %>
+  <%= turbo_stream.append "contradictions_#{@log.parent_id}", partial: "logs/contradiction", locals: { contradiction: @log } %>
+  <%= turbo_stream.replace "contradiction_form_#{@log.parent_id}",
+      partial: "logs/contradiction_form",
+      locals: { log: current_user.logs.build(parent_id: @log.parent_id, occurred_at: Time.current) } %>
+<% else %>
+  <%= turbo_stream.remove "empty_logs_message" %>
+  <%= turbo_stream.append "logs_list", @log %>
+  <%= turbo_stream.update "logs_count", "全 #{current_user.logs.root_logs.count} 件" %>
+  <%= turbo_stream.replace "new_log_form",
+      partial: "logs/form",
+      locals: { log: current_user.logs.build(occurred_at: Time.current) } %>
+<% end %>

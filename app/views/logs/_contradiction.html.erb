@@ -1,0 +1,21 @@
+<%= turbo_frame_tag dom_id(contradiction) do %>
+  <div class="p-3.5 sm:p-4 rounded-xl rounded-tl-sm bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 shadow-sm">
+    <div class="flex items-center justify-between text-xs text-rose-600 dark:text-rose-400 mb-1.5">
+      <span class="inline-flex items-center font-semibold">
+        ⚡ 矛盾した叱責・指示
+      </span>
+      <div class="flex items-center space-x-2.5 sm:space-x-3">
+        <time datetime="<%= contradiction.occurred_at.iso8601 %>" class="text-rose-500/80 dark:text-rose-400/80">
+          <%= l(contradiction.occurred_at, format: :short) rescue contradiction.occurred_at.strftime("%Y/%m/%d %H:%M") %>
+        </time>
+        <%= link_to "編集", edit_log_path(contradiction),
+            class: "text-rose-600/80 hover:text-rose-800 dark:text-rose-400/80 dark:hover:text-rose-300 font-medium transition-colors" %>
+        <%= button_to "削除", log_path(contradiction),
+            method: :delete,
+            form: { data: { turbo_confirm: "この叱責記録を削除してもよろしいですか？" } },
+            class: "text-rose-600/80 hover:text-rose-800 dark:text-rose-400/80 dark:hover:text-rose-300 font-medium transition-colors cursor-pointer" %>
+      </div>
+    </div>
+    <div class="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-words leading-relaxed"><%= contradiction.content %></div>
+  </div>
+<% end %>
