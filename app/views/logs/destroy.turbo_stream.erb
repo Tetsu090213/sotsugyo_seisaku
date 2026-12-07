@@ -16,3 +16,4 @@
     <% end %>
   <% end %>
 <% end %>
+<%= turbo_stream.replace "export_clipboard_source", partial: "logs/clipboard_text", locals: { logs: current_user.logs.root_logs.includes(:children).chronological } %>

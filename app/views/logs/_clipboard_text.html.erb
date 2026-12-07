@@ -1,0 +1,7 @@
+<textarea id="export_clipboard_source" data-clipboard-target="source" class="hidden" readonly><% logs.each.with_index(1) do |parent_log, index| %>【記録 #<%= index %>】
+📌 最初の指示（<%= parent_log.occurred_at.strftime("%Y/%m/%d %H:%M") %>）
+<%= parent_log.content %>
+<% parent_log.children.each do |child_log| %>  └ ⚡ 矛盾した叱責（<%= child_log.occurred_at.strftime("%Y/%m/%d %H:%M") %>）
+     <%= child_log.content %>
+<% end %>
+<% end %></textarea>
