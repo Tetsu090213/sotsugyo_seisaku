@@ -27,6 +27,18 @@
       <% end %>
     </div>
 
+    <div class="pt-4">
+      <div class="inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 px-4 py-2.5 rounded-xl bg-slate-100/80 dark:bg-gray-900 border border-slate-200 dark:border-gray-800 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+        <span>🛡️ これまでに記録された理不尽・事実の総数：</span>
+        <span class="font-bold text-indigo-600 dark:text-indigo-400 text-base sm:text-lg">
+          <%= number_with_delimiter(@total_logs_count) %> 件
+        </span>
+      </div>
+      <p class="mt-1.5 text-[11px] text-gray-400 dark:text-gray-500">
+        ※プライバシー保護のため、具体的な内容や個人情報は一切公開されず総数のみ集計しています
+      </p>
+    </div>
+
   </section>
 
   <%# ツリー紐付けのイメージデモ %>
