@@ -81,4 +81,9 @@ RSpec.configure do |config|
 
   # Fakerのダミーデータを日本語にする
   Faker::Config.locale = :ja
+
+  # System Specのドライバー設定（Docker環境でも高速・安定動作するrack_testを使用）
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
 end
