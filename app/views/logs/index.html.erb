@@ -2,7 +2,7 @@
 
 <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10 sm:px-6 space-y-6">
   <%# タイムラインヘッダー %>
-  <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-4">
+  <div data-controller="clipboard" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 dark:border-gray-800 pb-4">
     <div>
       <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
         事実記録タイムライン
@@ -11,10 +11,26 @@
         <%= current_user.nickname %> さんのプライベート空間
       </p>
     </div>
-    <span id="logs_count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-      全 <%= @logs.size %> 件
-    </span>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="logs_count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+        全 <%= @logs.size %> 件
+      </span>
+
+      <button type="button"
+              data-action="click->clipboard#copy"
+              class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer">
+        <span data-clipboard-target="buttonText">📋 コピー</span>
+      </button>
+
+      <%= link_to "📥 CSV出力", export_logs_path,
+          data: { turbo: false },
+          class: "inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors" %>
+
+      <%= render "logs/clipboard_text", logs: @logs %>
+    </div>
   </div>
+
 
   <%# タイムライン一覧（チャットUI風吹き出し） %>
   <section id="logs_list" class="space-y-4">
