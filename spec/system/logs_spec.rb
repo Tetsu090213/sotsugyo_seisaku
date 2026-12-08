@@ -69,6 +69,17 @@ RSpec.describe "指示と矛盾した叱責の記録フロー", type: :system do
         expect(page).to have_content("なんで中身がスカスカなんだと叱責された")
       end
 
+      # 2.5 親ログを編集・更新しても子ログの記録ボタンや吹き出しが増殖しないこと
+      within("#log_#{parent_log.id}") do
+        click_link "編集"
+      end
+      within("#log_#{parent_log.id}") do
+        fill_in "内容", with: "最初は3行でまとめろと指示された（編集済み）"
+        click_button "更新する"
+      end
+      expect(page).to have_content("最初は3行でまとめろと指示された（編集済み）")
+      expect(page).to have_content("⚡ この指示への矛盾（叱責）を記録", count: 1)
+
       # 3. 子ログ（矛盾した叱責）のみを個別削除できること
       child_log = parent_log.children.last
       within("#log_#{child_log.id}") do

@@ -56,6 +56,9 @@ group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
   gem "faker"
+
+  # N+1クエリ検出
+  gem "bullet"
 end
 
 group :development do

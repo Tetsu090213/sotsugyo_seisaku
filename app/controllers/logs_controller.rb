@@ -44,7 +44,7 @@ class LogsController < ApplicationController
           if @log.contradiction?
             render turbo_stream: turbo_stream.replace(@log, partial: "logs/contradiction", locals: { contradiction: @log })
           else
-            render turbo_stream: turbo_stream.replace(@log)
+            render turbo_stream: turbo_stream.replace("thread_log_#{@log.id}", partial: "logs/log", locals: { log: @log })
           end
         end
         format.html { redirect_to logs_path, notice: "記録を更新しました。" }
