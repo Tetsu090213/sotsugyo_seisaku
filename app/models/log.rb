@@ -13,6 +13,7 @@ class Log < ApplicationRecord
 
   scope :root_logs, -> { where(parent_id: nil) }
   scope :chronological, -> { order(occurred_at: :asc, created_at: :asc) }
+  scope :timeline_threads, -> { root_logs.includes(:children).chronological }
 
   private
 

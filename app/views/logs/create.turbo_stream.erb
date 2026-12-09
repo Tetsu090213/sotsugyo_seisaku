@@ -11,4 +11,4 @@
       partial: "logs/form",
       locals: { log: current_user.logs.build(occurred_at: Time.current) } %>
 <% end %>
-<%= turbo_stream.replace "export_clipboard_source", partial: "logs/clipboard_text", locals: { logs: current_user.logs.root_logs.includes(:children).chronological } %>
+<%= turbo_stream.replace "export_clipboard_source", partial: "logs/clipboard_text", locals: { logs: current_user.logs.timeline_threads } %>
