@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
+   get "users/withdraw", to: "users#withdraw", as: :withdraw_user
 
   root "static_pages#top"
   get "terms", to: "static_pages#terms"
