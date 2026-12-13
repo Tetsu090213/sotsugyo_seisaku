@@ -9,7 +9,7 @@
       </p>
     </div>
 
-    <%= form_with model: resource, as: resource_name, url: session_path(resource_name), class: "space-y-5" do |f| %>
+    <%= form_with model: resource, as: resource_name, url: session_path(resource_name), data: { turbo: false }, class: "space-y-5" do |f| %>
       <div>
         <%= f.label :email, "メールアドレス", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
         <%= f.email_field :email,
