@@ -14,6 +14,18 @@ class Log < ApplicationRecord
   scope :root_logs, -> { where(parent_id: nil) }
   scope :chronological, -> { order(occurred_at: :asc, created_at: :asc) }
   scope :timeline_threads, -> { root_logs.includes(:children).chronological }
+  scope :search_by, ->(keyword:, start_date:, end_date:) {
+    rel = timeline_threads
+    if keyword.present?
+      escaped = "%#{sanitize_sql_like(keyword)}%"
+      rel = rel.left_outer_joins(:children)
+               .where("logs.content ILIKE :q OR children_logs.content ILIKE :q", q: escaped)
+               .distinct
+    end
+    rel = rel.where("logs.occurred_at >= ?", start_date.to_date.beginning_of_day) if start_date.present?
+    rel = rel.where("logs.occurred_at <= ?", end_date.to_date.end_of_day) if end_date.present?
+    rel
+  }
 
   private
 

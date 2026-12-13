@@ -2,9 +2,19 @@ class LogsController < ApplicationController
   before_action :set_log, only: %i[edit update destroy]
 
   def index
-    @logs = current_user.logs.timeline_threads
+    @logs = current_user.logs.search_by(
+      keyword: params[:keyword],
+      start_date: params[:start_date],
+      end_date: params[:end_date]
+    )
     @log = current_user.logs.build(occurred_at: Time.current)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
+
 
   def create
     @log = current_user.logs.build(log_params)
