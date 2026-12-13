@@ -122,4 +122,55 @@ RSpec.describe "指示と矛盾した叱責の記録フロー", type: :system do
       expect(page).to have_content("2 件")
     end
   end
+
+  describe "キーワードおよび指定日時による検索" do
+    let!(:old_log) do
+      create(:log, user: user, content: "先月の定例会議での指示", occurred_at: Time.zone.parse("2026-11-10 10:00:00"))
+    end
+    let!(:recent_parent) do
+      create(:log, user: user, content: "今月のA社資料の指示", occurred_at: Time.zone.parse("2026-12-10 14:00:00"))
+    end
+    let!(:recent_child) do
+      create(:log, :contradiction, user: user, parent: recent_parent,
+                                   content: "数字が足りないと激しく叱責された", occurred_at: Time.zone.parse("2026-12-11 09:00:00"))
+    end
+
+    it "キーワード（親・子ログ）と指定日時で絞り込み、クリアで全件表示に戻せること" do
+      visit new_user_session_path
+      fill_in "メールアドレス", with: user.email
+      fill_in "パスワード", with: "password123"
+      click_button "ログインする"
+
+      # 1. 子ログのキーワードで検索し、該当スレッドのみ表示されること
+      fill_in "キーワード検索", with: "激しく叱責"
+      click_button "🔍 検索する"
+
+      expect(page).to have_content("今月のA社資料の指示")
+      expect(page).to have_content("数字が足りないと激しく叱責された")
+      expect(page).not_to have_content("先月の定例会議での指示")
+      expect(page).to have_content("全 1 件")
+
+      # 2. クリアボタンで全件表示に戻ること
+      click_link "クリア"
+      expect(page).to have_content("先月の定例会議での指示")
+      expect(page).to have_content("今月のA社資料の指示")
+      expect(page).to have_content("全 2 件")
+
+      # 3. 開始日・終了日で絞り込みできること
+      fill_in "開始日", with: "2026-12-01"
+      fill_in "終了日", with: "2026-12-31"
+      click_button "🔍 検索する"
+
+      expect(page).to have_content("今月のA社資料の指示")
+      expect(page).not_to have_content("先月の定例会議での指示")
+      expect(page).to have_content("全 1 件")
+
+      # 4. 該当なしのキーワードで0件メッセージが表示されること
+      fill_in "キーワード検索", with: "存在しないワード"
+      click_button "🔍 検索する"
+
+      expect(page).to have_content("該当する記録が見つかりませんでした")
+      expect(page).to have_content("全 0 件")
+    end
+  end
 end
