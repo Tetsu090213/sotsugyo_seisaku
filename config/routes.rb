@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, skip: :passwords
    get "users/withdraw", to: "users#withdraw", as: :withdraw_user
 
   root "static_pages#top"
