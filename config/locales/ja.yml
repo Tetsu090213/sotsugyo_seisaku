@@ -14,3 +14,6 @@ ja:
         content: 内容
         occurred_at: 発生日時
         log_type: 投稿種別
+    errors:
+      messages:
+        taken: "は使用できません"
